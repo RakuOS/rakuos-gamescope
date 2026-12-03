@@ -88,6 +88,11 @@ for pkg in gamescope gamescope-session-steam inputplumber powerbuttond \
     rpm -q "$pkg" >/dev/null || { echo "ERROR: $pkg is not installed"; exit 1; }
 done
 
+## The whole Colloid icon pack (every colorscheme and folder color, the Light
+## versions). rakuos-branding only brings Colloid and Colloid-Dark; the full
+## pack is opt-in on Origami, so it is installed here, per desktop image.
+rum install -y rakuos-icon-theme-full
+
 ## Remove packages
 rum remove -y cardwire
 
